@@ -10,6 +10,9 @@ gem "bigdecimal"
 gem "csv"
 gem "logger"
 
+# google-protobuf needs Rake to build its native extension in an isolated bundle.
+gem "rake"
+
 group :test do
   gem "nokogiri", "~> 1.18"
 end
