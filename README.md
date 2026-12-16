@@ -34,9 +34,18 @@ jekyll build`.
 ## Updating the site
 `_posts` includes markdown files representing small pieces of news. These are currently displayed on the Updates page.
 
-`_alumni`, `_collaborators`, `_team`, `_research`, and `_publication` are site collections that keep track of data in markdown files similar to `_posts`
+`_alumni`, `_collaborators`, `_team`, `_research`, and `_publications` are site collections that keep track of data in markdown files similar to `_posts`
 
 `_posts2` is a list of example posts that came with the theme. They are not deployed, but are simply in the repo for reference.
+
+### Selected publications
+Give each file in `_publications` one category in its YAML front matter. Use
+`categories: [Featured]`, `categories: [Translation Control]`, `categories: [Computational]`,
+or `categories: [Collaborative Publications]`. Keep the brackets so Jekyll treats
+multiword names as one category.
+
+The [publications layout](_layouts/publications.html) lists papers in reverse
+filename order within each section and numbers them continuously across sections.
 
 ### Modifying layouts
 `_layouts` control the actual templates that match up to each page. Here's an example of a newly added layout

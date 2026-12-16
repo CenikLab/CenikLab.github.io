@@ -8,5 +8,5 @@ vol: 17
 pages: 9264
 doi: 10.1038/s41467-026-75571-y
 link: https://doi.org/10.1038/s41467-026-75571-y
-categories: Featured
+categories: [Featured]
 ---

@@ -6,5 +6,5 @@ year: 2026
 month: Sep
 doi: 10.64898/2026.09.08.750229
 link: https://doi.org/10.64898/2026.09.08.750229
-categories: Featured
+categories: [Featured]
 ---

@@ -11,5 +11,5 @@ link: https://www.nature.com/articles/s41556-025-01708-8
 image: 
 im_width: 70%
 im_height: 70%
-categories: Collaborative Publications
+categories: [Collaborative Publications]
 ---

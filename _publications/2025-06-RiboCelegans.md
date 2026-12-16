@@ -11,5 +11,5 @@ link: https://www.sciencedirect.com/science/article/pii/S2211124725005492
 image: /img/publications/Shukla.jpg
 im_width: 70%
 im_height: 70%
-categories: Translation Control
+categories: [Translation Control]
 ---
