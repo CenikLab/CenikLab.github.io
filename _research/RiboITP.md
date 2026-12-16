@@ -40,7 +40,7 @@ We use Ribo-ITP to investigate diverse biological questions, often in close coll
     (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12291612/" target="_blank">Shukla et al., <em>Cell Reports</em></a>).
   </li>
   <li>
-Application of Ribo-ITP to uncover non-canonical translation events in ultra-low-input samples (<a href="https://www.biorxiv.org/content/10.1101/2025.08.04.668486v1" target="_blank">Ghatpande et al., <em>bioRxiv</em></a>). Using Ribo-ITP, we profiled ribosome occupancy in microdissected hippocampal tissues and single mouse embryos, revealing thousands of translated short open reading frames (“translons”). Functional assays confirmed translation of selected translons, extending the Ribo-ITP platform to define hidden layers of the translatome in rare cell populations.
+    Application of Ribo-ITP to uncover non-canonical translation events in ultra-low-input samples (<a href="https://doi.org/10.1038/s41467-026-75571-y" target="_blank" rel="noopener noreferrer">Ghatpande et al., <em>Nature Communications</em>, 2026</a>). Using Ribo-ITP, we profiled ribosome occupancy in microdissected hippocampal tissues and single mouse embryos, revealing thousands of translated short open reading frames (“translons”). Functional assays confirmed translation of selected translons, extending the Ribo-ITP platform to define hidden layers of the translatome in rare cell populations.
 
   </li>
 </ol>

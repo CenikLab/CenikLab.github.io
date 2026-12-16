@@ -32,12 +32,10 @@ bash tools/test
 
 This rebuilds the JavaScript and generates `_site` with strict YAML front matter
 checking. It checks publication metadata, DOI uniqueness, and the order,
-titles and links on both publication pages. It also checks local files,
-images and anchor targets across the generated HTML without requesting external URLs.
-
-The [validator](tools/check-site.rb) reports six existing image paths and one
-duplicate DOI as warnings. Remove the corresponding exception when fixing each
-issue. New failures stop the build before GitHub Pages receives an artifact.
+titles and links on both publication pages. The [validator](tools/check-site.rb)
+also checks local files, images (including the Lab Life carousel) and anchor
+targets across the generated HTML without requesting external URLs.
+Failures stop the build before GitHub Pages receives an artifact.
 
 ## Updating the site
 `_posts` includes markdown files representing small pieces of news. These are currently displayed on the Updates page.

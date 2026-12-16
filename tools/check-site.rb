@@ -7,20 +7,6 @@ require "yaml"
 
 CATEGORIES = ["Featured", "Translation Control", "Computational", "Collaborative Publications"].freeze
 
-# Existing content issues. Warn only for these exact cases until the posts and
-# citations are corrected. A new broken reference or a third paper still fails.
-KNOWN_MISSING_IMAGES = %w[
-  /posts/amber_regeneron/img/team/amber_luo.jpg
-  /posts/bioinformatics_publication/img/publications/2020_bioinfomatics.jpg
-  /posts/bioinformatics_publication/img/publications/ribo_file.jpg
-  /posts/nsp1-on-rna-cover/img/publications/nsp1_paper_on_the_cover_of_rna.gif
-  /posts/nsp1-rna-award/img/publications/nsp1_paper_on_the_cover_of_rna.gif
-  /posts/ribo-ecosystem/img/publications/2020_bioinfomatics.jpg
-].freeze
-KNOWN_DUPLICATE = {
-  "10.1038/s41587-025-02718-5" => %w[2026-01-Buffer.md 2026-08-TEC.md]
-}.freeze
-
 def check_publications(pages, errors)
   sections = CATEGORIES.to_h { |name| [name, []] }
   dois = Hash.new { |hash, key| hash[key] = [] }
@@ -54,12 +40,7 @@ def check_publications(pages, errors)
   dois.each do |doi, files|
     next if files.size == 1
 
-    message = "Duplicate DOI #{doi} in #{files.join(', ')}"
-    if KNOWN_DUPLICATE[doi] == files.sort
-      warn "Known issue: #{message}"
-    else
-      errors << message
-    end
+    errors << "Duplicate DOI #{doi} in #{files.join(', ')}"
   end
 
   # Check section order, titles and links. A count alone can hide an omission
@@ -85,7 +66,7 @@ def check_links(pages, root, config, errors)
   prefix = config["baseurl"].to_s.delete_suffix("/")
   pages.each do |path, page|
     base = origin + "#{prefix}#{path}"
-    page.xpath("//@href | //@src | //@data-src").map(&:value).uniq.each do |reference|
+    page.xpath("//@href | //@src | //@data-src | //@data-splide-lazy").map(&:value).uniq.each do |reference|
       next if reference.match?(/\A(?:data|mailto|tel|javascript):/i) || reference == "#"
 
       uri = base + reference
@@ -98,12 +79,7 @@ def check_links(pages, root, config, errors)
       # GitHub Pages also serves HTML files at extensionless URLs.
       target += ".html" if File.extname(target).empty? && pages.key?("#{target}.html")
       unless File.file?(File.join(root, target))
-        message = "#{path} points to missing file #{target}"
-        if KNOWN_MISSING_IMAGES.include?(target) && target == "#{File.dirname(path)}/#{reference}"
-          warn "Known issue: #{message}"
-        else
-          errors << message
-        end
+        errors << "#{path} points to missing file #{target}"
         next
       end
 

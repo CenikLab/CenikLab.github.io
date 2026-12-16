@@ -138,7 +138,8 @@ collections:
   team:
     output: true
   publications:
-    output: true
+    # Both publication lists use the metadata. Individual records have no page content.
+    output: false
   alumni:
     output: true
   collaborators:

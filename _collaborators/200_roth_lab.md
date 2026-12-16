@@ -3,8 +3,8 @@ name: Roth Lab
 PI: Fritz Roth
 image: /img/collaborators/fritz_roth.jpg
 im_width: 160
-website: http://llama.mshri.on.ca
-university: University of Toronto
+website: https://rothlab.csb.pitt.edu/
+university: University of Pittsburgh
 #im_height: 160
 ---
 
