@@ -5,6 +5,14 @@ title: Lab Life
 icon: fas fa-umbrella-beach
 order: 4
 images:
+  - src: "/img/lab_life/2026/Pickleball.JPG"
+    caption: "Cenik Lab pickleball day, May 2026"
+  - src: "/img/lab_life/2026/Pickleball2.JPG"
+    caption: "A courtside view of our pickleball game"
+  - src: "/img/lab_life/2026/DayeaPhD.jpeg"
+    caption: "Cake and bubbly after Dayea’s PhD defense, March 2026"
+  - src: "/img/lab_life/2026/DyearPhD2.jpeg"
+    caption: "A toast to Dr. Dayea Park!"
   - src: "/img/lab_life/2025/Vighnesh_bday.jpeg"
     caption: "Celebrating Vighnesh's Birthday, Happy Birthday!"
   - src: "/img/lab_life/2025/Wild_flower_retreat_conf.jpg"
