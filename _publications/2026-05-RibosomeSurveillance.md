@@ -6,5 +6,5 @@ year: 2026
 month: Dec
 doi: 10.1038/s41467-026-80495-8
 link: https://doi.org/10.1038/s41467-026-80495-8
-categories: [Featured]
+categories: [Collaborative Publications]
 ---

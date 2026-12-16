@@ -32,7 +32,7 @@ bash tools/test
 
 This rebuilds the JavaScript and generates `_site` with strict YAML front matter
 checking. It checks publication metadata, DOI uniqueness, and the order,
-numbering and links on both publication pages. It also checks local files,
+titles and links on both publication pages. It also checks local files,
 images and anchor targets across the generated HTML without requesting external URLs.
 
 The [validator](tools/check-site.rb) reports six existing image paths and one
@@ -53,7 +53,7 @@ or `categories: [Collaborative Publications]`. Keep the brackets so Jekyll treat
 multiword names as one category.
 
 The [publications layout](_layouts/publications.html) lists papers in reverse
-filename order within each section and numbers them continuously across sections.
+filename order within each section.
 
 ### Modifying layouts
 `_layouts` control the actual templates that match up to each page. Here's an example of a newly added layout

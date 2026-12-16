@@ -62,18 +62,10 @@ def check_publications(pages, errors)
     end
   end
 
-  # Compare the rendered list with the source, including grouping, numbering
-  # and links. Checking the count alone could hide a duplicate and an omission.
-  number = 0
-  expected = []
-  sections.each do |category, papers|
-    expected << category
-    papers.each do |title, link|
-      number += 1
-      expected << ["#{number}. #{title}", link]
-    end
-  end
-  errors << "No publications found" if number.zero?
+  # Check section order, titles and links. A count alone can hide an omission
+  # if another paper appears twice.
+  expected = sections.flat_map { |category, papers| [category, *papers] }
+  errors << "No publications found" if sections.values.all?(&:empty?)
   %w[publications selected_publications].each do |tab|
     page = pages["/#{tab}/index.html"]
     actual = page&.css("#post-list > h2, #post-list > a.card-wrapper")&.map do |node|
