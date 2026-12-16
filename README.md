@@ -2,34 +2,42 @@
 
 Website for the Cenik Lab at the University of Texas at Austin, built using the Chirpy Jekyll Theme.
 
-## Local Development Prerequisites
-To develop locally you'll need to:
-- Install [Jekyll](https://jekyllrb.com/docs/installation/) (which includes Ruby and bundler, Ruby's package manager)
-- Install [Node.js version 18.x](https://nodejs.org/en/download). (Try earlier versions at your own risk, I had to update from 16.x to get it working.)
-- Install Ruby dependencies with `bundle install`
-- Install Node.js dependencies with `npm install`
+## Local development
 
-Alternatively, you can develop the site in a Docker devcontainer with VS Code. The associated configuration details are in this repo under [.devcontainer](.devcontainer), and essentially go through the above steps but inside a container. However, you might find performance suffers when developing under this approach. The build when running on a Windows laptop takes 10-20 seconds, while inside a devcontainer takes 150-180 seconds.
+Use Ruby 3.4 with Bundler and Node.js 24 with npm. From the repository root,
+install the dependencies and build the JavaScript before starting Jekyll.
 
-### Serve the site in development
-```
+```sh
+bundle install
+npm ci
+npm run build
 bundle exec jekyll serve
 ```
-If you update the JS files for some reason to customize the theme, you might have to run an `npm run build` for your changes to propagate.
 
-### Build the site for production
-```
-npm run build
-bundle exec jekyll build
-```
-If you want to simulate a production build, make sure to set the production flag when building the Jekyll site. This will apply minifcation to the site files.
-```
-JEKYLL_ENV=production jekyll build
+Open http://localhost:4000. Run `npm run build` again after editing `_javascript`.
+On Windows, use `npm run build-win` in place of `npm run build`.
+
+Alternatively, reopen this repository in a VS Code [development container](.devcontainer).
+The container installs dependencies and builds the JavaScript on creation.
+Run `bash tools/run` inside the container to serve the site with live reload.
+
+### Test the production build
+
+After installing the dependencies, run the same checks as GitHub Actions from
+Bash or WSL.
+
+```sh
+bash tools/test
 ```
 
-### Note for windows development
-The Windows way of setting environment variables before running a command works differently than it does on nix machines. `npm run build-win` will run a production Node build command in a Windows compatible way. To do a Jekyll production build, run `set JEKYLL_ENV=production && 
-jekyll build`.
+This rebuilds the JavaScript and generates `_site` with strict YAML front matter
+checking. It checks publication metadata, DOI uniqueness, and the order,
+numbering and links on both publication pages. It also checks local files,
+images and anchor targets across the generated HTML without requesting external URLs.
+
+The [validator](tools/check-site.rb) reports six existing image paths and one
+duplicate DOI as warnings. Remove the corresponding exception when fixing each
+issue. New failures stop the build before GitHub Pages receives an artifact.
 
 ## Updating the site
 `_posts` includes markdown files representing small pieces of news. These are currently displayed on the Updates page.
@@ -145,7 +153,11 @@ images:
 The actual markdown contents of the file do not do anything anymore, and are kept for reference only.
 
 ## Deploying the site
-The site is built and deployed automatically to Github Pages upon a push to the master branch using Github Actions. [The build script](.github/workflows/pages-deploy.yml) essentially runs the JS and Jekyll build commands, with production flags, and deploys the site.
+The [GitHub Actions workflow](.github/workflows/pages-deploy.yml) builds and
+checks pull requests to `master` and `main` without deploying them. Pushes to
+those branches and manual workflow runs deploy the checked artifact to
+GitHub Pages. Changes limited to `README.md`, `.gitignore` and `LICENSE` skip
+deployment on push.
 
 ---
 

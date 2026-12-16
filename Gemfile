@@ -4,8 +4,14 @@ source "https://rubygems.org"
 
 gemspec
 
+# Jekyll, Liquid and SafeYAML require these libraries under Ruby 3.4.
+gem "base64"
+gem "bigdecimal"
+gem "csv"
+gem "logger"
+
 group :test do
-  gem "html-proofer", "~> 3.18"
+  gem "nokogiri", "~> 1.18"
 end
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
